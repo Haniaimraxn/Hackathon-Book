@@ -1,55 +1,60 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A -> 1.0.0 (initial version)
+- Added sections: Vision, Core Principles (6), Success Criteria, Constraints, Stakeholders, Brand Voice
+- Templates requiring updates: N/A
+- Follow-up TODOs: None
+-->
+
+# Physical AI and Humanoid Robotics Book Constitution
+
+## Vision
+To create an accessible and comprehensive educational resource that empowers beginners and intermediate learners to understand, develop, and work with physical AI and humanoid robotics systems. Our book bridges the gap between theoretical concepts and practical implementation, fostering innovation through hands-on learning experiences.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Hands-On Learning First
+Every concept must be accompanied by practical examples, code samples, and real implementations; Theory without practice leads to shallow understanding; All examples must be executable and reproducible by readers at home with minimal hardware requirements.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Beginner-Friendly Approach
+Content must be accessible to newcomers without sacrificing depth for advanced learners; Complex topics broken into digestible steps with clear prerequisites; Patience and clarity valued over brevity; Encourage experimentation through guided exercises.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Documentation Excellence (Docusaurus-Based)
+All content follows Docusaurus documentation standards; Clear navigation, code highlighting, versioning, and search capabilities; Responsive design ensuring accessibility across devices; Interactive elements where beneficial for understanding.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Practical Application Focus
+Focus on real-world implementations and use cases; Each chapter includes practical projects that readers can build themselves; Emphasize industry-standard tools, frameworks, and methodologies; Bridge the gap between academic theory and practical implementation.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Modularity and Extensibility
+Content organized in logical, independent modules that can be consumed separately; Code examples designed to be reusable and extensible; Support for community contributions and custom extensions; Clear boundaries between different system components.
 
-### [PRINCIPLE_6_NAME]
+### VI. Open Science and Reproducibility
+All code examples published under open-source licenses; Detailed setup instructions for consistent reproduction; Transparent methodology and data sharing; Encourage collaboration and iteration within the community.
 
+## Success Criteria
+- Reader feedback ratings average 4.0+ stars across chapters
+- At least 80% of surveyed readers successfully complete hands-on projects
+- Zero major bugs in provided code examples
+- Content remains current with latest developments in Physical AI and Humanoid Robotics
+- Community contributes at least 10 meaningful pull requests within 6 months of publication
 
-[PRINCIPLE__DESCRIPTION]
+## Constraints
+- All examples must run on consumer-grade hardware (maximum $2000 budget for recommended setups)
+- Content must be understandable to readers with basic programming knowledge (Python, C++)
+- Maximum 500 pages to maintain accessibility for busy professionals
+- All third-party dependencies must be actively maintained and open-source
+- Projects and examples must work across platforms (Windows, macOS, Linux)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Stakeholders
+- **Primary Readers**: Students, engineers, researchers, and hobbyists interested in Physical AI and Humanoid Robotics
+- **Contributors**: Domain experts, practitioners, educators contributing content or improvements
+- **Industry Partners**: Organizations providing use cases, funding, or expertise
+- **Community**: Forum participants, reviewers, and advocates helping improve the material
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Brand Voice
+Approachable yet authoritative; Encouraging but technically precise; Conversational to reduce intimidation but rigorous in technical accuracy; Inspiring innovation while maintaining practical focus.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution guides all content creation and curation for the Physical AI and Humanoid Robotics book project; Amendments require community discussion and maintainer approval; All major changes undergo peer review process before implementation; Content quality is verified through automated testing and community feedback.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-22 | **Last Amended**: 2025-01-22

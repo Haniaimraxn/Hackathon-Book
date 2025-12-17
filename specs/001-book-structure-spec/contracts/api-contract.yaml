@@ -1,0 +1,168 @@
+# API Contracts: Physical AI and Humanoid Robotics Book
+
+## Purpose
+This document outlines potential API contracts for interactive features of the Physical AI and Humanoid Robotics book. While the primary content is static documentation, these APIs could enable additional functionality such as progress tracking, code execution environments, or community features.
+
+## Base URL
+```
+https://api.physical-ai-book.com/v1
+```
+
+## Authentication
+Most endpoints require authentication via API key in the header:
+```
+Authorization: Bearer {API_KEY}
+```
+
+## Endpoints
+
+### Progress Tracking
+
+#### POST /progress/track
+Track a user's reading progress and lesson completion.
+
+**Request Body:**
+```json
+{
+  "user_id": "string",
+  "chapter_id": "string",
+  "lesson_id": "string",
+  "completion_percentage": "integer",
+  "time_spent_minutes": "integer",
+  "completed_exercises": ["exercise_id_1", "exercise_id_2"]
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Progress saved successfully",
+  "timestamp": "ISO8601 datetime"
+}
+```
+
+#### GET /progress/user/{user_id}
+Retrieve a user's progress across all chapters and lessons.
+
+**Response:**
+```json
+{
+  "user_id": "string",
+  "total_chapters": 10,
+  "completed_chapters": 2,
+  "total_lessons": 30,
+  "completed_lessons": 7,
+  "overall_completion": 23.3,
+  "recent_activity": [
+    {
+      "date": "ISO8601 datetime",
+      "chapter": "chapter-2-fundamentals-of-robot-kinematics",
+      "lesson": "lesson-1-forward-and-inverse-kinematics",
+      "duration_minutes": 45
+    }
+  ],
+  "badges": ["introduction-completed", "kinematics-master"]
+}
+```
+
+### Code Examples
+
+#### GET /code-examples/{chapter}/{lesson}
+Retrieve code examples for a specific lesson.
+
+**Parameters:**
+- `chapter`: Chapter identifier (e.g., "chapter-1")
+- `lesson`: Lesson identifier (e.g., "lesson-1")
+
+**Response:**
+```json
+{
+  "chapter": "chapter-1",
+  "lesson": "lesson-1",
+  "examples": [
+    {
+      "id": "example-1",
+      "title": "Basic ROS Node",
+      "language": "python",
+      "code": "#!/usr/bin/env python3\nimport rospy\nfrom std_msgs.msg import String\n\nclass HelloWorld():\n    def __init__(self):\n        rospy.init_node('hello_world')\n        self.pub = rospy.Publisher('chatter', String, queue_size=10)\n        self.rate = rospy.Rate(10)  # 10hz\n\n    def run(self):\n        while not rospy.is_shutdown():\n            msg = 'Hello World %s'%rospy.get_time()\n            rospy.loginfo(msg)\n            self.pub.publish(msg)\n            self.rate.sleep()\n\nif __name__ == '__main__':\n    try:\n        hello = HelloWorld()\n        hello.run()\n    except rospy.ROSInterruptException:\n        pass",
+      "description": "Simple ROS node that publishes 'Hello World' messages",
+      "download_url": "/code/chapter-1/lesson-1/basic-ros-node.py"
+    }
+  ]
+}
+```
+
+### Community Features
+
+#### POST /discussions/new
+Create a new discussion thread for a specific lesson.
+
+**Request Body:**
+```json
+{
+  "user_id": "string",
+  "chapter_id": "string",
+  "lesson_id": "string",
+  "title": "string",
+  "content": "string",
+  "tags": ["tag1", "tag2"]
+}
+```
+
+**Response:**
+```json
+{
+  "thread_id": "string",
+  "created_at": "ISO8601 datetime",
+  "message": "Discussion thread created successfully"
+}
+```
+
+#### GET /discussions/{chapter}/{lesson}
+Get all discussions related to a specific lesson.
+
+**Response:**
+```json
+{
+  "chapter": "chapter-1",
+  "lesson": "lesson-1",
+  "threads": [
+    {
+      "thread_id": "thread-abc123",
+      "title": "Confusion about DH parameters implementation",
+      "author": "user123",
+      "created_at": "ISO8601 datetime",
+      "replies_count": 5,
+      "latest_reply": "ISO8601 datetime",
+      "tags": ["question", "dh-parameters"]
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 10,
+    "total": 1
+  }
+}
+```
+
+## Error Handling
+
+All API responses follow this structure for errors:
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "optional detailed error information"
+  }
+}
+```
+
+Common error codes:
+- `AUTH_REQUIRED`: Authentication is required
+- `INVALID_INPUT`: Request body or parameters are invalid
+- `RESOURCE_NOT_FOUND`: Requested resource doesn't exist
+- `RATE_LIMITED`: Request rate limit exceeded
+- `INTERNAL_ERROR`: Internal server error
